@@ -1,0 +1,43 @@
+body { --cols: var(--columns); --line: #e2e2e2 }
+* { box-sizing: border-box }
+body { margin: 0; position: relative; background: #fff; color: #000; font: 15px/1.65 Verdana, Geneva, 'DejaVu Sans', sans-serif }
+a { color: #b01010 }
+
+/* Without JavaScript: a list of links, then every section as text. */
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 24px }
+h1, main { padding: 0 24px }
+section { max-width: 68ch; overflow-wrap: break-word; outline: none }
+h2 { font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; margin: 0 0 1em }
+.tile[hidden], main[hidden] { display: none }
+
+.js h1 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%) }
+.js body:not(.ready) nav { visibility: hidden }
+
+/* The module is as large as the window allows in one direction, and its tiles stay square. */
+.js { display: grid; min-height: 100dvh; place-items: center }
+.js body { width: min(100%, max(var(--cols) * 120px, 100dvh * var(--cols) / var(--rows, 3))); outline: 1px solid var(--line) }
+.js nav { display: block; position: relative; padding: 0; aspect-ratio: var(--cols) / var(--rows, 3); overflow: hidden; container-type: inline-size }
+
+.js .tile {
+  position: absolute; top: 0; left: 0; width: calc(100% / var(--cols)); aspect-ratio: 1;
+  --cell: calc(100cqw / var(--cols)); padding: calc(var(--cell) * .07); overflow: hidden; color: #595959; background: #fff; text-decoration: none;
+  border: solid var(--line); border-width: 0 1px 1px 0; font-size: clamp(11px, var(--cell) * .07, 24px); line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .tile.moving { z-index: 1; will-change: transform }
+.js .fill { position: absolute; inset: 0; background: var(--colour); opacity: .1 }
+.label { position: relative; white-space: nowrap }
+.js .tile.on { color: var(--ink) }
+.js .tile:focus-visible { outline: none }
+.js .tile:focus-visible::after { content: ''; position: absolute; inset: 5px; border: 3px solid var(--ink) }
+
+.js section { display: none }
+.js section.open { display: block }
+.js main { position: absolute; inset: 0 0 0 calc(100% / var(--cols)); overflow-y: auto; padding: clamp(24px, 4vw, 64px) }
+
+@media (max-width: 479px) {
+  body { --cols: 2 }
+  .js { place-items: start }
+  .js body { width: 100%; outline: none }
+  .js main { position: static; height: auto; padding: 28px 16px 48px }
+}

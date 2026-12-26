@@ -1,0 +1,4 @@
+---
+label: workshop
+new: true
+---

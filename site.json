@@ -1,0 +1,7 @@
+{
+  "title": "EASA 006",
+  "back": "back",
+  "columns": 4,
+  "palette": ["#d21312", "#c1d9ed", "#65abe3", "#fcfbfb", "#93924e", "#f5b316"],
+  "speed": 1
+}

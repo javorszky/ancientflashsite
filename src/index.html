@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body data-palette="{{palette}}" data-speed="{{speed}}" data-columns="{{columns}}" style="--columns: {{columns}}">
+<h1>{{title}}</h1>
+<nav id="tiles" aria-label="Sections">
+{{tiles}}
+</nav>
+<main id="content">
+{{content}}
+</main>
+</body>
+</html>
