@@ -26,3 +26,15 @@ After a change, run `npm run dev` again, or run `npm run build` while the previe
 ## Settings: `site.json`
 
 `title`, `back` (label of the back tile), `columns`, `palette` (six-digit hex colours), and `speed` (2 is half speed).
+
+## Deployment
+
+A push to `master` runs `.github/workflows/deploy.yml`, which tests, builds and deploys to https://flash.j7y.co.
+It needs two GitHub Actions secrets:
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN`, a token with these permissions only:
+  - Account: Workers `Admin` at the product scope (older name: Workers Scripts Edit). The first deploy creates the Worker, and `Editor` cannot do that. `Editor` is enough later.
+  - Zone `j7y.co`: Workers Routes Write (or Edit), for the custom domain.
+
+The first deploy creates the DNS record and the certificate. `flash.j7y.co` must not have a CNAME record before that.
