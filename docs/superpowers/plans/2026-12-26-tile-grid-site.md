@@ -14,7 +14,7 @@
 
 - Motion changes only `transform` and `opacity`. 150 ms for each axis. 20 ms scramble tick.
 - No third-party request from the page. No server code.
-- Leave `easaen.swf` and `index.md` unchanged.
+- Leave `easaen.swf` unchanged.
 - Commit only when the user asks.
 
 ## Review Focus

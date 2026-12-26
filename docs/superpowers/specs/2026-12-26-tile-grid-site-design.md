@@ -164,7 +164,7 @@ wrangler.jsonc   static assets from dist/
 - The anime.js file is copied into `dist/`, so the site makes no third-party request.
 - The scramble is a small function in `app.js`.
 - Commands: `npm run build`, `npm test`, `npm run dev`, `npm run deploy`. The user runs the deploy.
-- The SWF, `index.md` and the GitHub Pages site stay. `_config.yml` excludes the new files from Jekyll **(call)**.
+- The SWF stays as the original work. The GitHub Pages site and its files were removed after the first deploy.
 
 ## Checks
 
